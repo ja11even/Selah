@@ -3,8 +3,8 @@ import { Heading } from "./Heading";
 import LogInForm from "./LogInForm";
 import iconsmiley from "/imgs/iconsmiley.webp";
 import { X } from "lucide-react";
-import google from "/imgs/google.webp";
-import discord from "/imgs/discord.webp";
+//import google from "/imgs/google.webp";
+//import discord from "/imgs/discord.webp";
 
 export default function LogInModal({ switchToSignup, onClose }) {
   return (
@@ -40,19 +40,23 @@ export default function LogInModal({ switchToSignup, onClose }) {
         <R2>
           <LogInForm />
         </R2>
-        <R3>
-          <RightBottomText>Or sign in with</RightBottomText>
-          <Buttons>
-            <GoogleButton>
-              <ButtonImg src={google} />
-              Google
-            </GoogleButton>
-            <DiscordButton>
-              <ButtonImg src={discord} />
-              Discord
-            </DiscordButton>
-          </Buttons>
-        </R3>
+        {
+          /* 
+          <R3>
+            <RightBottomText>Or sign in with</RightBottomText>
+            <Buttons>
+              <GoogleButton>
+                <ButtonImg src={google} />
+                Google
+              </GoogleButton>
+              <DiscordButton>
+                <ButtonImg src={discord} />
+                Discord
+              </DiscordButton>
+            </Buttons>
+          </R3>    
+          */
+        }
       </RightContainer>
     </ModalContainer>
     </Backdrop>
@@ -70,10 +74,15 @@ const Backdrop = styled.div`
 `;
 const ModalContainer = styled.div`
   width: 1000px;
-  height: 600px;
+  height: 500px;
   background-color: white;
   display: flex;
   border-radius: 15px;
+  @media(max-width:767px){
+  width:95%;
+  flex-direction:column;
+  height:700px;
+  }
 `;
 const LeftContainer = styled.div`
   width: 50%;
@@ -81,9 +90,16 @@ const LeftContainer = styled.div`
   background-color: #e1f4cb;
   border-top-left-radius: 15px;
   border-bottom-left-radius: 15px;
+  border-bottom-right-radius:15px;
+  border-top-right-radius:15px;
   padding: 2rem;
   display: flex;
   flex-direction: column;
+  @media(max-width:767px){
+  width:100%;
+  height:50%;
+  padding:1.5rem;
+  }
 `;
 const RightContainer = styled.div`
   width: 50%;
@@ -91,6 +107,10 @@ const RightContainer = styled.div`
   padding: 2rem;
   display: flex;
   flex-direction: column;
+  @media(max-width:767px){
+  width:100%;
+  height:80%;
+  }
 `;
 const L1 = styled.div``;
 const L2 = styled.div`
@@ -99,9 +119,17 @@ const L2 = styled.div`
   gap: 2rem;
   margin-top: 130px;
   justify-content: center;
+  @media(max-width:767px){
+  gap:1rem;
+  margin-top:30px;
+  }
 `;
 const L3 = styled.div`
   margin-top: auto;
+  @media(max-width:767px){
+  margin-top: 20px;
+  padding-bottom:5px;
+}
 `;
 const R1 = styled.div`
   margin-top: 20px;
@@ -124,6 +152,10 @@ const RightBottomText = styled.p`
 const Img = styled.img`
   height: 150px;
   width: 150px;
+  @media(max-width:767px){
+  height:100px;
+  width:100px;
+  }
 `;
 const Buttons = styled.div`
   display: flex;

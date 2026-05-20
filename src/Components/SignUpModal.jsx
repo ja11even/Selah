@@ -75,6 +75,11 @@ const ModalContainer = styled.div`
   background-color: white;
   border-radius: 15px;
   display: flex;
+  @media(max-width:767px){
+  width:95%;
+  flex-direction:column;
+  height:700px;
+  }
 `;
 const LeftContainer = styled.div`
   width: 50%;
@@ -82,9 +87,16 @@ const LeftContainer = styled.div`
   background-color: #e1f4cb;
   border-top-left-radius: 15px;
   border-bottom-left-radius: 15px;
+  border-bottom-right-radius:15px;
+  border-top-right-radius:15px;
   padding: 2rem;
   display: flex;
   flex-direction: column;
+  @media(max-width:767px){
+  width:100%;
+  height:50%;
+  padding:1.5rem;
+  }
 `;
 const RightContainer = styled.div`
   width: 50%;
@@ -92,18 +104,31 @@ const RightContainer = styled.div`
   padding: 2rem;
   display: flex;
   flex-direction: column;
+  @media(max-width:767px){
+  width:100%;
+  height:80%;
+  }
 `;
-const L1 = styled.div``;
+const L1 = styled.div`
+`;
 const L2 = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
   margin-top: 130px;
   justify-content: center;
+  @media(max-width:767px){
+  gap:1rem;
+  margin-top:30px;
+  }
 `;
 
 const L3 = styled.div`
-  margin-top: auto;
+margin-top:auto;
+@media(max-width:767px){
+  margin-top: 20px;
+  padding-bottom:5px;
+}
 `;
 const BottomText = styled.p`
   font-size: 1.2rem;
@@ -126,6 +151,10 @@ const R3 = styled.div`
 const Img = styled.img`
   height: 150px;
   width: 150px;
+  @media(max-width:767px){
+  height:100px;
+  width:100px;
+  }
 `;
 const Buttons = styled.div`
   display: flex;

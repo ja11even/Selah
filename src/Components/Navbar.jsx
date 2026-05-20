@@ -47,7 +47,7 @@ export default function Navbar({
             Try Selah for Free
           </SignUpButton>
         </ButtonsContainer>
-        <HamburgerDiv>
+        <HamburgerDiv onClick={()=>setShowModal(true)}>
           <AlignJustify color="#3f4739" size={25} />
         </HamburgerDiv>
       </NavContainer>
@@ -129,6 +129,7 @@ const PageLink = styled(Link)`
   text-decoration: none;
 `;
 const HamburgerDiv = styled.div`
+border:1px solid red;
   display: none;
   @media (max-width: 1024px) {
     display: block;

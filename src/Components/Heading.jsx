@@ -7,6 +7,8 @@ export const Heading = styled.h1`
       font-size: 3.5rem;
       font-weight: 500;
       color: #3f4739;
+      line-height:1;
+      overflow-y:hidden;
       @media (max-width: 767px) {
         font-size: 3.3rem;
         max-width: 350px;
@@ -18,6 +20,8 @@ export const Heading = styled.h1`
       font-size: 2.2rem;
       font-weight: 500;
       color: #3f4739;
+      text-align:center;
+      overflow-y:hidden;
       @media (max-width: 767px) {
         font-size: 2rem;
         max-width: 350px;
@@ -29,6 +33,7 @@ export const Heading = styled.h1`
       font-size: 1.9rem;
       font-weight: 500;
       color: #3f4739;
+      padding-left:10px;
     `}
     ${(props) =>
     props.as === "h4" &&

@@ -32,7 +32,7 @@ const HeroContainer = styled.div`
   max-width: 93%;
   margin: auto;
   display: flex;
-  padding-top: 70px;
+  padding-top: 50px;
   height: auto;
   justify-content: space-between;
   @media (max-width: 1024px) {
@@ -68,6 +68,8 @@ const RightContainer = styled.div`
 `;
 const LCText = styled.p`
   font-size: 1.5rem;
+  color: #3f4739;
+  margin-top:15px;
 `;
 const SignUpButton = styled.button`
   border: none;

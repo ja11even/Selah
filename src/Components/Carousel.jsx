@@ -54,10 +54,10 @@ export default function Carousel() {
 const CarouselContainer = styled.div`
   display: flex;
   flex-direction: column;
-
   justify-content: center;
   margin: auto;
-  max-width: 93%;
+  max-width: 95%;
+  margin-top:40px;
 `;
 const ContainerOne = styled.div`
   width: 100%;
@@ -78,7 +78,7 @@ const ContainerOne = styled.div`
 `;
 const Text = styled.p`
   text-align: center;
-  font-size: 1.26rem;
+  font-size: 1.3rem;
   margin-top: 15px;
   color: #f6f4f1;
 `;
