@@ -3,7 +3,7 @@ import SignUpFormVertical from "./SignUpFormVertical";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { useSignUp } from "../Hooks/useSignUp";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeClosed, EyeOff } from "lucide-react";
 
 export default function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -22,22 +22,12 @@ export default function SignUpForm() {
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
-      <UsernameDiv>
-        <SignUpFormVertical label="USERNAME" error={errors?.username?.message}>
-          <Input
-            type="text"
-            id="userName"
-            placeholder="Enter your username"
-            {...register("userName", { required: "Username is required" })}
-          />
-        </SignUpFormVertical>
-      </UsernameDiv>
       <EmailDiv>
         <SignUpFormVertical label="EMAIL" error={errors?.email?.message}>
           <Input
             type="email"
             id="email"
-            placeholder="Enter your email"
+            placeholder="Enter Email"
             {...register(
               "email",
               { required: "Email address is required" },
@@ -57,7 +47,7 @@ export default function SignUpForm() {
             <Input
               type={showPassword ? "text" : "password"}
               id="password"
-              placeholder="Create a strong password"
+              placeholder="Create Password"
               {...register("password", {
                 required: "Password is required",
                 minLength: {
@@ -75,9 +65,9 @@ export default function SignUpForm() {
               onClick={() => setShowPassword(!showPassword)}
             >
               {showPassword ? (
-                <StyledEye size={17} />
+                <StyledEye size={17} color="#9ae600"/>
               ) : (
-                <StyledEyeOff size={17} />
+                <StyledEyeOff size={17} color="#9ae600"/>
               )}
             </VisibilityButton>
           </InputWrapper>
@@ -90,7 +80,8 @@ export default function SignUpForm() {
 
 const Form = styled.div``;
 const UsernameDiv = styled.div``;
-const PasswordDiv = styled.div``;
+const PasswordDiv = styled.div`
+`;
 const EmailDiv = styled.div``;
 const Input = styled.input`
   border: none;
@@ -101,9 +92,9 @@ const Input = styled.input`
   color: #3f4739;
   font-size: 1rem;
   border-radius: 5px;
-  border: 1px solid #e1f4cb;
+  border: 1px solid #9ae600;
   padding: 0 1rem;
-  caret-color: #e1f4cb;
+  caret-color: #9ae600;
   font-family: inherit;
   &:focus {
     outline: none;
@@ -117,14 +108,14 @@ const Button = styled.button`
   width: 100%;
   color: #e1f4cb;
   background-color: #3f4739;
-  border-radius: 5px;
-  padding: 1rem;
-  font-size: 1.1rem;
+  border-radius: 7px;
+  padding: 0.9rem;
+  font-size: 1.15rem;
   font-family: inherit;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 10px;
+  margin-top: 15px;
   &:hover {
     cursor: pointer;
   }
@@ -133,6 +124,7 @@ const InputWrapper = styled.div`
   display: flex;
   align-items: center;
   position: relative;
+  overflow:hidden;
 `;
 const VisibilityButton = styled.button`
   height: 45px;
@@ -155,6 +147,6 @@ const VisibilityButton = styled.button`
 const StyledEye = styled(Eye)`
   position: absolute;
 `;
-const StyledEyeOff = styled(EyeOff)`
+const StyledEyeOff = styled(EyeClosed)`
   position: absolute;
 `;

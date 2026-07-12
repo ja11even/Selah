@@ -35,16 +35,18 @@ body::-webkit-scrollbar{
     display: flex;
     justify-content: center;
     padding-top: 70px;
+    align-items: center;
 }
 
 .ReactModal__Content{
+cursor:default;
     position: static !important;
     inset: auto !important;
     padding: 0 !important;
     border: none;
     background: none;
     max-width: 100%;
-    width: auto;
+    width:90%;
 }
 
 `;

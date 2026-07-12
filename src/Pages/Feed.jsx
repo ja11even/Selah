@@ -8,7 +8,7 @@ export default function Feed() {
     <FeedContainer>
       <>
       <HeaderDiv>
-        <Heading as="h2">Selah</Heading>
+        <Heading as="h2">Discover</Heading>
       </HeaderDiv>
       <Verses />
       <BottomNavigation>
@@ -32,7 +32,7 @@ const FeedContainer = styled.div`
   flex-direction: column;
   background-color: #e1f4cb;
   height: 100dvh;
-  padding-top: 20px;
+  padding: 1rem;
 `;
 const LikesDiv = styled.div``;
 const HomeDiv = styled.div``;
@@ -42,12 +42,10 @@ const BottomNavigation = styled.div`
   align-items: center;
   justify-content: center;
   gap: 5rem;
-  margin-top: auto;
   padding: 1rem 2.5rem;
   border:1px solid #3f4739;
   margin:auto;
   border-radius:15px;
-
 `;
 const HeaderDiv =  styled.div`
 display:flex;

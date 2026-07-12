@@ -22,6 +22,7 @@ export const Heading = styled.h1`
       color: #3f4739;
       text-align:center;
       overflow-y:hidden;
+      font-weight:600;
       @media (max-width: 767px) {
         font-size: 2rem;
         max-width: 350px;
@@ -51,14 +52,14 @@ export const Heading = styled.h1`
     ${(props) =>
     props.as === "h5" &&
     css`
-      font-size: 1.5rem;
+      font-size: 2rem;
       font-weight: 500;
       color: #3f4739;
       @media (max-width: 1024px) {
-        font-size: 1.4rem;
+        font-size: 1.6rem;
       }
       @media (max-width: 767px) {
-        font-size: 1.4rem;
+        font-size: 1.6rem;
       }
     `}
     ${(props) =>

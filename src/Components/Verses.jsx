@@ -52,9 +52,9 @@ export default function Verses() {
 
 const VersesContainer = styled.div`
   border-radius: 10px;
-  height: 530px;
+  height: 100%;
   width: 70%;
-  margin: auto;
+ margin:auto;
 `;
 
 const Img = styled.img`

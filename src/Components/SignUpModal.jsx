@@ -1,35 +1,12 @@
 import styled from "styled-components";
 import { Heading } from "./Heading";
 import SignUpForm from "./SignUpForm";
-import iconsmiley from "/imgs/iconsmiley.webp";
 import { X } from "lucide-react";
-import google from "/imgs/google.webp";
-import discord from "/imgs/discord.webp";
 
 export default function SignUpModal({ onClose, switchToLogin }) {
   return (
-    <Backdrop> 
-    <ModalContainer>
-      <LeftContainer>
-        <L1>
-          <Heading as="h4">Welcome!</Heading>
-        </L1>
-        <L2>
-          <Heading as="h6">S.</Heading>
-          <Img src={iconsmiley} alt="icon" />
-        </L2>
-        <L3>
-          <BottomText>
-            Are you a member?{" "}
-            <span
-              onClick={switchToLogin}
-              style={{ textDecoration: "underline", cursor: "pointer" }}
-            >
-              Log in now
-            </span>
-          </BottomText>
-        </L3>
-      </LeftContainer>
+    <Backdrop onClick={onClose}> 
+    <ModalContainer onClick={(e)=> e.stopPropagation()}>
       <RightContainer>
         <IconDiv>
           <XIcon size={23} onClick={onClose} />
@@ -40,19 +17,9 @@ export default function SignUpModal({ onClose, switchToLogin }) {
         <R2>
           <SignUpForm />
         </R2>
-        <R3>
-          <RightBottomText>Or register with</RightBottomText>
-          <Buttons>
-            <GoogleButton>
-              <ButtonImg src={google} />
-              Google
-            </GoogleButton>
-            <DiscordButton>
-              <ButtonImg src={discord} />
-              Discord
-            </DiscordButton>
-          </Buttons>
-        </R3>
+        <FooterText>
+          Already have an account? <Text onClick={switchToLogin}>Sign In</Text>
+        </FooterText>
       </RightContainer>
     </ModalContainer>
     </Backdrop>
@@ -70,36 +37,19 @@ const Backdrop = styled.div`
 `;
 
 const ModalContainer = styled.div`
-  width: 1000px;
-  height: 600px;
+  width: 500px;
+  height: auto;
   background-color: white;
   border-radius: 15px;
   display: flex;
   @media(max-width:767px){
-  width:95%;
+  width:90%;
   flex-direction:column;
-  height:700px;
   }
 `;
-const LeftContainer = styled.div`
-  width: 50%;
-  height: auto;
-  background-color: #e1f4cb;
-  border-top-left-radius: 15px;
-  border-bottom-left-radius: 15px;
-  border-bottom-right-radius:15px;
-  border-top-right-radius:15px;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  @media(max-width:767px){
-  width:100%;
-  height:50%;
-  padding:1.5rem;
-  }
-`;
+
 const RightContainer = styled.div`
-  width: 50%;
+  width: 100%;
   height: auto;
   padding: 2rem;
   display: flex;
@@ -109,27 +59,7 @@ const RightContainer = styled.div`
   height:80%;
   }
 `;
-const L1 = styled.div`
-`;
-const L2 = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  margin-top: 130px;
-  justify-content: center;
-  @media(max-width:767px){
-  gap:1rem;
-  margin-top:30px;
-  }
-`;
 
-const L3 = styled.div`
-margin-top:auto;
-@media(max-width:767px){
-  margin-top: 20px;
-  padding-bottom:5px;
-}
-`;
 const BottomText = styled.p`
   font-size: 1.2rem;
 `;
@@ -164,54 +94,13 @@ const Buttons = styled.div`
   justify-content: center;
   width: 100%;
 `;
-const GoogleButton = styled.button`
-  border: none;
-  border: 1px solid #3f4739;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  background: transparent;
-  font-family: inherit;
-  gap: 0.5rem;
-  border-radius: 5px;
-  width: 100%;
-  padding: 0.5rem;
-  text-decoration: none;
-  color: black;
-  &:hover {
-    cursor: pointer;
-    background-color: #e1f4cb;
-    color: #3f4739;
-  }
-`;
-const DiscordButton = styled.button`
-  border: none;
-  border: 1px solid #3f4739;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  background: transparent;
-  font-family: inherit;
-  padding: 0.5rem;
-  gap: 0.5rem;
-  width: 100%;
-  border-radius: 5px;
-  text-decoration: none;
-  color: black;
-  &:hover {
-    cursor: pointer;
-    background-color: #e1f4cb;
-    color: #3f4739;
-  }
-`;
+
 const ButtonImg = styled.img`
   height: 25px;
   width: 25px;
 `;
 const XIcon = styled(X)`
-  color: #3f4739;
+   color: #9ae600;
   margin-left: auto;
   &:hover {
     cursor: pointer;
@@ -220,3 +109,17 @@ const XIcon = styled(X)`
 const IconDiv = styled.div`
   display: flex;
 `;
+
+const FooterText = styled.p`
+font-size:1.1rem;
+text-align:center;
+margin-top:25px;
+color: #3f4739;
+`
+const Text = styled.span`
+color: #9ae600;
+text-decoration:underline;
+&:hover{
+cursor:pointer;
+}
+`

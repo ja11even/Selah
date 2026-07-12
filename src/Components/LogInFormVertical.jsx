@@ -23,5 +23,5 @@ const Error = styled.span`
 `;
 const Label = styled.label`
   font-size: 0.9rem;
-  color: #e1f4cb;
+  color: #9ae600;
 `;

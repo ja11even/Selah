@@ -19,7 +19,7 @@ const StyledForm = styled.form`
 `;
 const Label = styled.label`
   font-size: 0.9rem;
-  color: #e1f4cb;
+   color: #9ae600;
 `;
 const Error = styled.span`
   color: red;

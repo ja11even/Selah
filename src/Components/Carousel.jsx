@@ -84,7 +84,7 @@ const Text = styled.p`
 `;
 const Verse = styled.p`
   text-align: center;
-  font-size: 1.22rem;
+  font-size: 1.5rem;
   margin-top: 10px;
   color: #f6f4f1;
 `;

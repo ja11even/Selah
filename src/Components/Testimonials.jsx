@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { Heading } from "./Heading";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const TData = [
   {
@@ -64,12 +64,25 @@ const TData = [
 
 export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const next = () => {
-    setActiveIndex((prev) => Math.min(prev + 1, TData.length - 1));
-  };
-  const prev = () => {
-    setActiveIndex((prev) => Math.max(prev - 1, 0));
-  };
+
+  const cardRefs = useRef([])
+
+  const scrollToIndex = (index)=>{
+    cardRefs.current[index]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "start",
+      block: "nearest",
+  });
+  setActiveIndex(index);
+  }
+
+
+  const next = () =>
+    scrollToIndex(Math.min(activeIndex + 1, TData.length - 1));
+  ;
+  const prev = () => 
+    scrollToIndex(Math.max(activeIndex - 1, 0));
+
   return (
     <TCWrap>
       <TestimonialsContainer>
@@ -78,7 +91,7 @@ export default function Testimonials() {
       <TestimonialWrapper>
         <Track activeIndex={activeIndex}>
           {TData.map((t, i) => (
-            <Card key={i} color={t.color}>
+            <Card key={t.id} color={t.color} ref={(el)=> (cardRefs.current[i] = el)}>
               <IconDiv>
                 <Quote />
               </IconDiv>
@@ -115,9 +128,11 @@ const TestimonialWrapper = styled.div`
   margin-top: 20px;
   position: relative;
   overflow: hidden;
-  padding: 0 4%;
   &:hover button {
     opacity: 1;
+  }
+
+  @media (max-width: 767px){
   }
 `;
 const TCWrap = styled.div`
@@ -126,23 +141,43 @@ const TCWrap = styled.div`
 const Track = styled.div`
   display: flex;
   gap: 30px;
-  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-  transform: ${({ activeIndex }) =>
-    `translateX(calc(-${activeIndex} * (99% + 30px) + 0.5%))`};
+  height:100%;
+  overflow-x:auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -ms-overflow-style:none;
+  scrollbar-width: none;
+  padding:0 4%;
+  &::-webkit-scrollbar {
+  display:none;
+  }
+
+  @media (max-width: 767px){
+  gap:12px;
+  }
 `;
+
 const Card = styled.div`
   height: 400px;
   border-radius: 15px;
-  min-width: 99%;
-  flex-shrink: 0;
+  width: 100%;
+  max-width:100%;
+  flex: 0 0 100%;
+  box-sizing:border-box;
   padding: 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   background-color: ${({ color }) => color};
+  scroll-snap-align: center;
   @media (max-width: 1024px) {
+  padding: 1.5rem;
   }
   @media (max-width: 767px) {
+  width:95%;
+  max-width:95%;
+  flex: 0 0 95%;
+  padding: 1.5rem 1rem;
   }
 `;
 const IconDiv = styled.div``;
@@ -160,8 +195,13 @@ const Arrow = styled.button`
   padding: 0.5rem;
   background-color: #3f4739;
   color: #e1f4cb;
+  z-index:2;
   &:hover {
     cursor: pointer;
+  }
+
+  @media (max-width:767px){
+  opacity:0;
   }
 `;
 const LeftButton = styled(Arrow)`
@@ -173,13 +213,31 @@ const RightButton = styled(Arrow)`
 const TestimonialText = styled.p`
   margin-top: 70px;
   font-size: 1.9rem;
-  width: 1000px;
+  max-width:800px;
+  width: 100%;
   text-align: center;
+  @media (max-width: 1024px){
+  font-size: 1.5rem;
+  max-width:90%;
+  margin-top:40px;
+  }
+  
+  @media (max-width:767px){
+  font-size: 1.2rem;
+  margin-top:60px;
+  }
 `;
 const TestimonialName = styled.p`
   margin-top: auto;
   font-size: 1.5rem;
+
+  @media (max-width: 767px){
+  font-size:1.2rem;
+  }
 `;
 const TestimonialDate = styled.p`
   font-size: 1.1rem;
+
+  @media (max-width:767px){
+  font-size: 0.95rem;}
 `;

@@ -36,7 +36,7 @@ export default function Navbar({
               setShowModal(true);
             }}
           >
-            Log In
+            Sign In
           </LogInButton>
           <SignUpButton
             onClick={() => {
@@ -48,7 +48,7 @@ export default function Navbar({
           </SignUpButton>
         </ButtonsContainer>
         <HamburgerDiv onClick={()=>setShowModal(true)}>
-          <AlignJustify color="#3f4739" size={25} />
+          <AlignJustify color="#3f4739" size={25} strokeWidth={3}/>
         </HamburgerDiv>
       </NavContainer>
       <ModalSwitch
@@ -105,7 +105,7 @@ const LogInButton = styled.button`
   align-items: center;
   justify-content: center;
   padding: 1rem 1.5rem;
-  font-size: 1rem;
+  font-size: 1.1rem;
   background-color: transparent;
   &:hover {
     cursor: pointer;
@@ -129,7 +129,6 @@ const PageLink = styled(Link)`
   text-decoration: none;
 `;
 const HamburgerDiv = styled.div`
-border:1px solid red;
   display: none;
   @media (max-width: 1024px) {
     display: block;
